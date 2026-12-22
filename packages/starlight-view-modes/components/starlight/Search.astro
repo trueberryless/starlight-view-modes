@@ -24,8 +24,11 @@ const { mode, shortcuts } = await getSearchData(Astro.url.pathname);
       const shortcuts = parseShortcuts(this.dataset["shortcuts"]);
 
       if (shortcuts.length > 0) {
-        window.addEventListener("keydown", (event) =>
-          switchModeWithShortcut(event, shortcuts)
+        // Capture phase, so that cancelling the search shortcut doesn't cancel mode shortcuts.
+        window.addEventListener(
+          "keydown",
+          (event) => switchModeWithShortcut(event, shortcuts),
+          { capture: true }
         );
       }
 
