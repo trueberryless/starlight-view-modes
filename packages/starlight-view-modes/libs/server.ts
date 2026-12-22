@@ -1,4 +1,4 @@
-import { type CollectionEntry, getCollection, getEntry } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content";
 
 import { isExcludedPage } from "./exclude";
 import {
@@ -64,13 +64,12 @@ export function hasModePage(pages: Set<string>, slug: string): boolean {
 
 export async function generateStaticPaths(mode: AdditionalMode) {
   const pages = await getCollection("docs");
-  const paths = await Promise.all(
-    pages
-      .filter((page) => isDefaultLocalePage(page, mode))
-      .map((page) => getPagePaths(page))
-  );
+  // Probing for translations with `getEntry()` logs a warning for every missing one.
+  const pagesById = new Map(pages.map((page) => [page.id, page]));
 
-  return paths.flat();
+  return pages
+    .filter((page) => isDefaultLocalePage(page, mode))
+    .flatMap((page) => getPagePaths(page, pagesById));
 }
 
 function isDefaultLocalePage(
@@ -86,31 +85,23 @@ function isDefaultLocalePage(
   return !locale || locale === defaultLocale;
 }
 
-function getPagePaths(page: CollectionEntry<"docs">) {
+function getPagePaths(
+  page: CollectionEntry<"docs">,
+  pagesById: Map<string, CollectionEntry<"docs">>
+) {
   const path = handleIndexSlug(getLocalizedSlug(page.id, undefined));
 
-  return Promise.all(
-    getLocales().map((locale) => getLocalizedPagePath(page, path, locale))
-  );
-}
+  return getLocales().map((locale) => {
+    const translationPage = pagesById.get(getLocalizedEntryId(path, locale));
 
-async function getLocalizedPagePath(
-  page: CollectionEntry<"docs">,
-  path: string | undefined,
-  locale: string | undefined
-) {
-  const translationPage = await getEntry(
-    "docs",
-    getLocalizedEntryId(path, locale)
-  );
-
-  return {
-    params: { locale, path },
-    props: {
-      entry: translationPage ?? page,
-      isFallback: translationPage === undefined,
-    },
-  };
+    return {
+      params: { locale, path },
+      props: {
+        entry: translationPage ?? page,
+        isFallback: translationPage === undefined,
+      },
+    };
+  });
 }
 
 function getLocalizedEntryId(
