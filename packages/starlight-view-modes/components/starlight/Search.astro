@@ -11,6 +11,7 @@ const { mode, shortcuts } = await getSearchData(Astro.url.pathname);
 
 <script>
   import {
+    cancelHiddenSearchShortcut,
     parseShortcuts,
     prefixLinksWithMode,
     switchModeWithShortcut,
@@ -27,6 +28,10 @@ const { mode, shortcuts } = await getSearchData(Astro.url.pathname);
           switchModeWithShortcut(event, shortcuts)
         );
       }
+
+      window.addEventListener("keydown", cancelHiddenSearchShortcut, {
+        capture: true,
+      });
 
       prefixLinksWithMode(
         document.querySelector("#starlight__search"),

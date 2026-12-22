@@ -12,6 +12,14 @@ const DefaultMode = "default";
 const SectionReadingOffset = 32;
 const SwitcherLinkSelector = ".starlight-view-modes-switcher-a";
 
+// Starlight opens the search dialog even inside a hidden header, leaving an invisible modal that blocks the page.
+export function cancelHiddenSearchShortcut(event: KeyboardEvent): void {
+  if (!(event.ctrlKey || event.metaKey) || event.key !== "k") return;
+
+  const container = document.querySelector("site-search")?.parentElement;
+  if (container?.checkVisibility() === false) event.stopPropagation();
+}
+
 export function parseShortcuts(shortcuts: string | undefined): Shortcut[] {
   try {
     return JSON.parse(shortcuts || "[]");
