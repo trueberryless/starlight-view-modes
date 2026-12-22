@@ -1,5 +1,11 @@
 # starlight-view-modes
 
+## 0.16.1
+
+### Patch Changes
+
+- [#229](https://github.com/trueberryless/starlight-view-modes/pull/229) [`8189764`](https://github.com/trueberryless/starlight-view-modes/commit/81897640cc1223e15014a302c90ec9be3d2ac9bb) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes the `Ctrl+K` shortcut blocking the page in Zen Mode with a hidden header and build warnings about missing translations.
+
 ## 0.16.0
 
 ### Minor Changes

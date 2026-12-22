@@ -1,6 +1,6 @@
 {
   "name": "starlight-view-modes",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "description": "Starlight plugin to add view mode capabilities to your documentation website.",
   "keywords": [
     "starlight",
