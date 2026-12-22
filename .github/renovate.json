@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>trueberryless/renovate-config"]
+  "extends": ["github>trueberryless/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Starlight and the plugin must use the same satteri minor, raise this together with Starlight",
+      "matchPackageNames": ["satteri"],
+      "allowedVersions": "<0.11.0"
+    }
+  ]
 }
