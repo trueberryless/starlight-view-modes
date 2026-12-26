@@ -48,7 +48,9 @@ describe("validateConfig", () => {
         .presentationModeSettings.animation
     ).toBe("fade-left");
     expect(() =>
-      validateConfig({ presentationModeSettings: { animation: "grow" as "fade-in" } })
+      validateConfig({
+        presentationModeSettings: { animation: "grow" as "fade-in" },
+      })
     ).toThrow(/presentationModeSettings\.animation/);
   });
 

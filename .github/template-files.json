@@ -1,0 +1,23 @@
+{
+  "commit": "1641f9c3b72211780774ea4f77499bde17c4e528",
+  "files": {
+    ".changeset/config.json": "sha256-X5diANuk2DsThIZUKkcSTsZFzIwzAmWfqK4/3CSzEkY=",
+    ".changeset/README.md": "sha256-vzPHnX4Ed9ytDguYyNNk22/beU1i72i2FT1h6GizvfA=",
+    ".github/labeler.yaml": "sha256-LfdhGvq9Ep5jXLNf+QoOgw1ixSgeBEwapqaN/CwIK/o=",
+    ".github/workflows/ci.yaml": "sha256-Fa2CSZ7b55bvXEPovxnnyqw785RKx0LzAys8GKpbS30=",
+    ".github/workflows/format.yaml": "sha256-HtCg/K0HEw2GHDD6hf0HtlTpelyL2XCGcQfO/fJiWto=",
+    ".github/workflows/labeler.yaml": "sha256-gJvvj/l73w6LAbpa/c0mpeMdVxILapPk0MRzJizF9Io=",
+    ".github/workflows/publish.yaml": "sha256-lwBirqjZwMh9jIDM3UuDWe7BeTOveBrtxbVrbazPScI=",
+    ".github/workflows/welcome-bot.yaml": "sha256-Bj68JbSdhzuKEYzG9t3kHcEGHj2KMPvRIavm+NpOVts=",
+    ".gitignore": "sha256-tPWviQKZefypakAvBNVosbOD9RvDZMpXR+MAeLlsRTc=",
+    ".node-version": "sha256-xK3i5mBp6Z+68HP9ed8s4kMC5fWWVCO89e0E4QIvkdQ=",
+    ".oxfmtrc.json": "sha256-H6XurqcwPQ8800NgssjxtuKNmiYIHbABPKebstyTGh8=",
+    ".oxlintrc.json": "sha256-slxBlsFxhRodl14ISWk4YPyRI7RCfTHmwF8CrluhYU8=",
+    "docs/package.json": "sha256-8nHOxpthEqzJSKLxKtXjRFPm6QGHS4SjaeJZryZWXSY=",
+    "LICENSE": "sha256-0NdGJKG3ZrNyRaAQ63O5pbaAr5kmE4dw0CzZpgLcJbg=",
+    "package.json": "sha256-Os0wiit7UaFxJzMajJm4RDIopo6YFs23RQ0SN8YQs/g=",
+    "packages/starlight-view-modes/package.json": "sha256-W6xwAoqvdZmHKYq26WRQphx+vkhyRb5pdlCpt3K81Nk=",
+    "packages/starlight-view-modes/README.md": "sha256-DTALW6ZcIYEFZX6vLFC6r24E6MEt6tfM3kYFtEc7lSI=",
+    "pnpm-workspace.yaml": "sha256-a5pBzgFrtoMPowL9pYJ37cfhg+zJPEK2fxK2Id8c3y8="
+  }
+}

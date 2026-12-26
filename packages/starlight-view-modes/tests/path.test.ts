@@ -1,5 +1,16 @@
 import { describe, expect, test } from "vitest";
-import { stripLeadingSlash, stripTrailingSlash, ensureLeadingSlash, ensureTrailingSlash, trimToExactlyOneLeadingSlash, insertSegment, isSamePathStart, isSamePathEnd, normalizePath } from "../libs/path";
+
+import {
+  stripLeadingSlash,
+  stripTrailingSlash,
+  ensureLeadingSlash,
+  ensureTrailingSlash,
+  trimToExactlyOneLeadingSlash,
+  insertSegment,
+  isSamePathStart,
+  isSamePathEnd,
+  normalizePath,
+} from "../libs/path";
 
 describe("stripLeadingSlash", () => {
   test("removes leading slash", () => {
@@ -99,8 +110,10 @@ describe("trimToExactlyOneLeadingSlash", () => {
   test("remove multiple leading slashes", () => {
     expect(trimToExactlyOneLeadingSlash("//")).toBe("/");
     expect(trimToExactlyOneLeadingSlash("//test")).toBe("/test");
-    expect(trimToExactlyOneLeadingSlash("//path/to/file")).toBe("/path/to/file");
-    
+    expect(trimToExactlyOneLeadingSlash("//path/to/file")).toBe(
+      "/path/to/file"
+    );
+
     expect(trimToExactlyOneLeadingSlash("///test")).toBe("/test");
     expect(trimToExactlyOneLeadingSlash("////test")).toBe("/test");
     expect(trimToExactlyOneLeadingSlash("/////test")).toBe("/test");
