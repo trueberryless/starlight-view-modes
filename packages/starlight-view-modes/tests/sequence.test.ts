@@ -11,17 +11,32 @@ import {
 type SidebarEntry = StarlightRouteData["sidebar"][number];
 
 function link(label: string, isCurrent = false) {
-  return { type: "link", label, href: `/${label}/`, isCurrent, badge: undefined, attrs: {} } satisfies SidebarEntry;
+  return {
+    type: "link",
+    label,
+    href: `/${label}/`,
+    isCurrent,
+    badge: undefined,
+    attrs: {},
+  } satisfies SidebarEntry;
 }
 
 function group(label: string, entries: SidebarEntry[]): SidebarEntry {
   return { type: "group", label, entries, collapsed: false, badge: undefined };
 }
 
-function route(sidebar: SidebarEntry[], prev?: string, next?: string, locale?: string) {
+function route(
+  sidebar: SidebarEntry[],
+  prev?: string,
+  next?: string,
+  locale?: string
+) {
   return {
     locale,
-    pagination: { prev: prev ? link(prev) : undefined, next: next ? link(next) : undefined },
+    pagination: {
+      prev: prev ? link(prev) : undefined,
+      next: next ? link(next) : undefined,
+    },
     sidebar,
   };
 }
@@ -30,7 +45,10 @@ describe("getPresentationSequence", () => {
   const sidebar = [
     link("home"),
     group("intro", [link("a"), link("b")]),
-    group("course", [link("c"), group("chapter", [link("d", true), link("e")])]),
+    group("course", [
+      link("c"),
+      group("chapter", [link("d", true), link("e")]),
+    ]),
     link("end"),
   ];
 
@@ -53,7 +71,11 @@ describe("getPresentationSequence", () => {
   });
 
   test("returns nothing for pages outside of a sidebar group", () => {
-    expect(getPresentationSequence(route([link("home", true), group("intro", [link("a")])]))).toBeUndefined();
+    expect(
+      getPresentationSequence(
+        route([link("home", true), group("intro", [link("a")])])
+      )
+    ).toBeUndefined();
   });
 });
 
@@ -72,7 +94,12 @@ describe("getSequencePages", () => {
       { href: "/c/", slides: 4 },
     ];
 
-    expect(pages.map((page) => sequences.get(page))).toEqual([course, course, [{ href: "/x/", slides: 3 }], course]);
+    expect(pages.map((page) => sequences.get(page))).toEqual([
+      course,
+      course,
+      [{ href: "/x/", slides: 3 }],
+      course,
+    ]);
   });
 });
 
@@ -81,16 +108,26 @@ describe("sequence pages", () => {
     '<p>Before</p><div class="starlight-view-modes-presentation-sequence" hidden data-href="/b/" data-jump-label="Jump" data-next="/c/" data-sequence="en/1" data-sequence-index="3" data-slides="12"></div>';
 
   test("reads the sequence of a built page", () => {
-    expect(getSequencePage(html)).toEqual({ href: "/b/", id: "en/1", index: 3, slides: 12 });
+    expect(getSequencePage(html)).toEqual({
+      href: "/b/",
+      id: "en/1",
+      index: 3,
+      slides: 12,
+    });
     expect(
-      getSequencePage('<div class="starlight-view-modes-presentation-sequence" hidden data-slides="12"></div>')
+      getSequencePage(
+        '<div class="starlight-view-modes-presentation-sequence" hidden data-slides="12"></div>'
+      )
     ).toBeUndefined();
     expect(getSequencePage("<p>No presentation</p>")).toBeUndefined();
   });
 
   test("adds the pages of the sequence to a built page", () => {
     expect(setSequencePages(html, [{ href: "/b/", slides: 12 }])).toBe(
-      html.replace("></div>", ' data-pages="[{&quot;href&quot;:&quot;/b/&quot;,&quot;slides&quot;:12}]"></div>')
+      html.replace(
+        "></div>",
+        ' data-pages="[{&quot;href&quot;:&quot;/b/&quot;,&quot;slides&quot;:12}]"></div>'
+      )
     );
   });
 });

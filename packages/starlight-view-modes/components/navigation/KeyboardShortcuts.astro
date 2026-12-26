@@ -9,7 +9,7 @@ const { shortcuts } = Astro.props;
 ---
 
 {shortcuts.map((shortcut) => (
-  <kbd class="sl-hidden md:sl-flex" style="display: none;">
+  <kbd class="sl-hidden md:sl-flex" style="display: none">
     {shortcut.ctrl && <kbd>Ctrl</kbd>}
     {shortcut.shift && <kbd>Shift</kbd>}
     {shortcut.alt && <kbd>Alt</kbd>}

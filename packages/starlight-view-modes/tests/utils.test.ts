@@ -1,9 +1,14 @@
 import { afterEach, describe, expect, test } from "vitest";
 
-import { mockAstroConfigBase, mockConfig, mockStarlightConfig, resetMocks } from "./mocks";
+import {
+  mockAstroConfigBase,
+  mockConfig,
+  mockStarlightConfig,
+  resetMocks,
+} from "./mocks";
 
 async function importUtils() {
-  return (await import("../libs/utils"));
+  return await import("../libs/utils");
 }
 
 afterEach(() => {
@@ -16,7 +21,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -58,7 +63,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -88,7 +93,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -107,10 +112,18 @@ describe("getCurrentModeFromPath", () => {
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
 
     expect(await getCurrentModeFromPath("/invalid-mode/intro")).toBe("default");
-    expect(await getCurrentModeFromPath("/en/invalid-mode/intro")).toBe("default");
-    expect(await getCurrentModeFromPath("/de/invalid-mode/intro")).toBe("default");
-    expect(await getCurrentModeFromPath("/fr/invalid-mode/intro")).toBe("default");
-    expect(await getCurrentModeFromPath("/ru/invalid-mode/intro")).toBe("default"); // Russian is not configured as a locale
+    expect(await getCurrentModeFromPath("/en/invalid-mode/intro")).toBe(
+      "default"
+    );
+    expect(await getCurrentModeFromPath("/de/invalid-mode/intro")).toBe(
+      "default"
+    );
+    expect(await getCurrentModeFromPath("/fr/invalid-mode/intro")).toBe(
+      "default"
+    );
+    expect(await getCurrentModeFromPath("/ru/invalid-mode/intro")).toBe(
+      "default"
+    ); // Russian is not configured as a locale
   });
 
   test("handles cases where base is '/docs'", async () => {
@@ -118,7 +131,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -166,7 +179,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -208,7 +221,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -244,7 +257,7 @@ describe("getCurrentModeFromPath", () => {
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
@@ -261,10 +274,9 @@ describe("getCurrentModeFromPath", () => {
       defaultLocale: { locale: "en", lang: "en" },
       locales: { en: {}, de: {}, fr: {} },
     });
-  
-  
+
     const getCurrentModeFromPath = (await importUtils()).getCurrentModeFromPath;
-  
+
     expect(await getCurrentModeFromPath("/docs/intro/zen-mode")).toBe(
       "default"
     );
@@ -283,18 +295,17 @@ describe("getCurrentModeFromPath", () => {
   });
 });
 
-
 describe("insertModePathname", () => {
   test("should work with base set to ''", async () => {
     mockAstroConfigBase();
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/page/", "dark")).toBe("/dark/page/");
     expect(insertModePathname("/page", "dark")).toBe("/dark/page");
     expect(insertModePathname("page/", "dark")).toBe("dark/page/");
@@ -302,7 +313,7 @@ describe("insertModePathname", () => {
     expect(insertModePathname("/", "dark")).toBe("/dark/");
     expect(insertModePathname("", "dark")).toBe("dark/");
   });
-  
+
   test("should work with base set to ''; with locales", async () => {
     mockAstroConfigBase();
     mockConfig();
@@ -312,7 +323,7 @@ describe("insertModePathname", () => {
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/page/", "dark")).toBe("/dark/page/");
     expect(insertModePathname("/en/page/", "dark")).toBe("/en/dark/page/");
     expect(insertModePathname("/de/page/", "dark")).toBe("/de/dark/page/");
@@ -348,17 +359,17 @@ describe("insertModePathname", () => {
     expect(insertModePathname("fr", "dark")).toBe("fr/dark");
     expect(insertModePathname("ru", "dark")).toBe("dark/ru"); // Russian is not configured as a locale
   });
-  
+
   test("should work with base set to '/docs'", async () => {
     mockAstroConfigBase("/docs");
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/docs/page/", "dark")).toBe("/docs/dark/page/");
     expect(insertModePathname("/docs/page", "dark")).toBe("/docs/dark/page");
     expect(insertModePathname("docs/page/", "dark")).toBe("docs/dark/page/");
@@ -366,7 +377,7 @@ describe("insertModePathname", () => {
     expect(insertModePathname("docs/", "dark")).toBe("docs/dark/");
     expect(insertModePathname("docs", "dark")).toBe("docs/dark");
   });
-  
+
   test("should work with base set to '/docs'; with locales", async () => {
     mockAstroConfigBase("/docs");
     mockConfig();
@@ -376,27 +387,59 @@ describe("insertModePathname", () => {
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/docs/page/", "dark")).toBe("/docs/dark/page/");
-    expect(insertModePathname("/docs/en/page/", "dark")).toBe("/docs/en/dark/page/");
-    expect(insertModePathname("/docs/de/page/", "dark")).toBe("/docs/de/dark/page/");
-    expect(insertModePathname("/docs/fr/page/", "dark")).toBe("/docs/fr/dark/page/");
-    expect(insertModePathname("/docs/ru/page/", "dark")).toBe("/docs/dark/ru/page/"); // Russian is not configured as a locale
+    expect(insertModePathname("/docs/en/page/", "dark")).toBe(
+      "/docs/en/dark/page/"
+    );
+    expect(insertModePathname("/docs/de/page/", "dark")).toBe(
+      "/docs/de/dark/page/"
+    );
+    expect(insertModePathname("/docs/fr/page/", "dark")).toBe(
+      "/docs/fr/dark/page/"
+    );
+    expect(insertModePathname("/docs/ru/page/", "dark")).toBe(
+      "/docs/dark/ru/page/"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("/docs/page", "dark")).toBe("/docs/dark/page");
-    expect(insertModePathname("/docs/en/page", "dark")).toBe("/docs/en/dark/page");
-    expect(insertModePathname("/docs/de/page", "dark")).toBe("/docs/de/dark/page");
-    expect(insertModePathname("/docs/fr/page", "dark")).toBe("/docs/fr/dark/page");
-    expect(insertModePathname("/docs/ru/page", "dark")).toBe("/docs/dark/ru/page"); // Russian is not configured as a locale
+    expect(insertModePathname("/docs/en/page", "dark")).toBe(
+      "/docs/en/dark/page"
+    );
+    expect(insertModePathname("/docs/de/page", "dark")).toBe(
+      "/docs/de/dark/page"
+    );
+    expect(insertModePathname("/docs/fr/page", "dark")).toBe(
+      "/docs/fr/dark/page"
+    );
+    expect(insertModePathname("/docs/ru/page", "dark")).toBe(
+      "/docs/dark/ru/page"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("docs/page/", "dark")).toBe("docs/dark/page/");
-    expect(insertModePathname("docs/en/page/", "dark")).toBe("docs/en/dark/page/");
-    expect(insertModePathname("docs/de/page/", "dark")).toBe("docs/de/dark/page/");
-    expect(insertModePathname("docs/fr/page/", "dark")).toBe("docs/fr/dark/page/");
-    expect(insertModePathname("docs/ru/page/", "dark")).toBe("docs/dark/ru/page/"); // Russian is not configured as a locale
+    expect(insertModePathname("docs/en/page/", "dark")).toBe(
+      "docs/en/dark/page/"
+    );
+    expect(insertModePathname("docs/de/page/", "dark")).toBe(
+      "docs/de/dark/page/"
+    );
+    expect(insertModePathname("docs/fr/page/", "dark")).toBe(
+      "docs/fr/dark/page/"
+    );
+    expect(insertModePathname("docs/ru/page/", "dark")).toBe(
+      "docs/dark/ru/page/"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("docs/page", "dark")).toBe("docs/dark/page");
-    expect(insertModePathname("docs/en/page", "dark")).toBe("docs/en/dark/page");
-    expect(insertModePathname("docs/de/page", "dark")).toBe("docs/de/dark/page");
-    expect(insertModePathname("docs/fr/page", "dark")).toBe("docs/fr/dark/page");
-    expect(insertModePathname("docs/ru/page", "dark")).toBe("docs/dark/ru/page"); // Russian is not configured as a locale
+    expect(insertModePathname("docs/en/page", "dark")).toBe(
+      "docs/en/dark/page"
+    );
+    expect(insertModePathname("docs/de/page", "dark")).toBe(
+      "docs/de/dark/page"
+    );
+    expect(insertModePathname("docs/fr/page", "dark")).toBe(
+      "docs/fr/dark/page"
+    );
+    expect(insertModePathname("docs/ru/page", "dark")).toBe(
+      "docs/dark/ru/page"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("docs/", "dark")).toBe("docs/dark/");
     expect(insertModePathname("docs/en/", "dark")).toBe("docs/en/dark/");
     expect(insertModePathname("docs/de/", "dark")).toBe("docs/de/dark/");
@@ -408,17 +451,17 @@ describe("insertModePathname", () => {
     expect(insertModePathname("docs/fr", "dark")).toBe("docs/fr/dark");
     expect(insertModePathname("docs/ru", "dark")).toBe("docs/dark/ru"); // Russian is not configured as a locale
   });
-  
+
   test("should work with base set to '', appending 'default' mode returns same pathname", async () => {
     mockAstroConfigBase();
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/page/", "default")).toBe("/page/");
     expect(insertModePathname("/page", "default")).toBe("/page");
     expect(insertModePathname("page/", "default")).toBe("page/");
@@ -426,7 +469,7 @@ describe("insertModePathname", () => {
     expect(insertModePathname("/", "default")).toBe("/");
     expect(insertModePathname("", "default")).toBe("");
   });
-  
+
   test("should work with base set to '', appending 'default' mode returns same pathname; with locales", async () => {
     mockAstroConfigBase();
     mockConfig();
@@ -436,7 +479,7 @@ describe("insertModePathname", () => {
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/page/", "default")).toBe("/page/");
     expect(insertModePathname("/en/page/", "default")).toBe("/en/page/");
     expect(insertModePathname("/de/page/", "default")).toBe("/de/page/");
@@ -472,17 +515,17 @@ describe("insertModePathname", () => {
     expect(insertModePathname("fr", "default")).toBe("fr");
     expect(insertModePathname("ru", "default")).toBe("ru"); // Russian is not configured as a locale
   });
-  
+
   test("should work with base set to '/docs', appending 'default' mode returns same pathname", async () => {
     mockAstroConfigBase("/docs");
     mockConfig();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/docs/page/", "default")).toBe("/docs/page/");
     expect(insertModePathname("/docs/page", "default")).toBe("/docs/page");
     expect(insertModePathname("docs/page/", "default")).toBe("docs/page/");
@@ -490,7 +533,7 @@ describe("insertModePathname", () => {
     expect(insertModePathname("docs/", "default")).toBe("docs/");
     expect(insertModePathname("docs", "default")).toBe("docs");
   });
-  
+
   test("should work with base set to '/docs', appending 'default' mode returns same pathname; with locales", async () => {
     mockAstroConfigBase("/docs");
     mockConfig();
@@ -500,22 +543,46 @@ describe("insertModePathname", () => {
     });
 
     const insertModePathname = (await importUtils()).insertModePathname;
-    
+
     expect(insertModePathname("/docs/page/", "default")).toBe("/docs/page/");
-    expect(insertModePathname("/docs/en/page/", "default")).toBe("/docs/en/page/");
-    expect(insertModePathname("/docs/de/page/", "default")).toBe("/docs/de/page/");
-    expect(insertModePathname("/docs/fr/page/", "default")).toBe("/docs/fr/page/");
-    expect(insertModePathname("/docs/ru/page/", "default")).toBe("/docs/ru/page/"); // Russian is not configured as a locale
+    expect(insertModePathname("/docs/en/page/", "default")).toBe(
+      "/docs/en/page/"
+    );
+    expect(insertModePathname("/docs/de/page/", "default")).toBe(
+      "/docs/de/page/"
+    );
+    expect(insertModePathname("/docs/fr/page/", "default")).toBe(
+      "/docs/fr/page/"
+    );
+    expect(insertModePathname("/docs/ru/page/", "default")).toBe(
+      "/docs/ru/page/"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("/docs/page", "default")).toBe("/docs/page");
-    expect(insertModePathname("/docs/en/page", "default")).toBe("/docs/en/page");
-    expect(insertModePathname("/docs/de/page", "default")).toBe("/docs/de/page");
-    expect(insertModePathname("/docs/fr/page", "default")).toBe("/docs/fr/page");
-    expect(insertModePathname("/docs/ru/page", "default")).toBe("/docs/ru/page"); // Russian is not configured as a locale
+    expect(insertModePathname("/docs/en/page", "default")).toBe(
+      "/docs/en/page"
+    );
+    expect(insertModePathname("/docs/de/page", "default")).toBe(
+      "/docs/de/page"
+    );
+    expect(insertModePathname("/docs/fr/page", "default")).toBe(
+      "/docs/fr/page"
+    );
+    expect(insertModePathname("/docs/ru/page", "default")).toBe(
+      "/docs/ru/page"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("docs/page/", "default")).toBe("docs/page/");
-    expect(insertModePathname("docs/en/page/", "default")).toBe("docs/en/page/");
-    expect(insertModePathname("docs/de/page/", "default")).toBe("docs/de/page/");
-    expect(insertModePathname("docs/fr/page/", "default")).toBe("docs/fr/page/");
-    expect(insertModePathname("docs/ru/page/", "default")).toBe("docs/ru/page/"); // Russian is not configured as a locale
+    expect(insertModePathname("docs/en/page/", "default")).toBe(
+      "docs/en/page/"
+    );
+    expect(insertModePathname("docs/de/page/", "default")).toBe(
+      "docs/de/page/"
+    );
+    expect(insertModePathname("docs/fr/page/", "default")).toBe(
+      "docs/fr/page/"
+    );
+    expect(insertModePathname("docs/ru/page/", "default")).toBe(
+      "docs/ru/page/"
+    ); // Russian is not configured as a locale
     expect(insertModePathname("docs/page", "default")).toBe("docs/page");
     expect(insertModePathname("docs/en/page", "default")).toBe("docs/en/page");
     expect(insertModePathname("docs/de/page", "default")).toBe("docs/de/page");
@@ -559,24 +626,39 @@ describe("getPathnamePageKey", () => {
 
     const { getPathnamePageKey } = await importUtils();
 
-    expect(getPathnamePageKey("/docs/presentation-mode/guides/intro/")).toBe("guides/intro");
-    expect(getPathnamePageKey("/docs/de/zen-mode/guides/intro/")).toBe("de/guides/intro");
-    expect(getPathnamePageKey("/docs/de/guides/intro/")).toBe("de/guides/intro");
-    expect(getPathnamePageKey("/docs/guides/intro/#usage")).toBe("guides/intro");
-    expect(getPathnamePageKey("/docs/guides/intro/?lang=js#usage")).toBe("guides/intro");
+    expect(getPathnamePageKey("/docs/presentation-mode/guides/intro/")).toBe(
+      "guides/intro"
+    );
+    expect(getPathnamePageKey("/docs/de/zen-mode/guides/intro/")).toBe(
+      "de/guides/intro"
+    );
+    expect(getPathnamePageKey("/docs/de/guides/intro/")).toBe(
+      "de/guides/intro"
+    );
+    expect(getPathnamePageKey("/docs/guides/intro/#usage")).toBe(
+      "guides/intro"
+    );
+    expect(getPathnamePageKey("/docs/guides/intro/?lang=js#usage")).toBe(
+      "guides/intro"
+    );
   });
 
   test("keeps segments named like a mode outside of the mode position", async () => {
     mockAstroConfigBase("");
     mockConfig();
-    mockStarlightConfig({ defaultLocale: { locale: "root", lang: "en" }, locales: { root: {} } });
+    mockStarlightConfig({
+      defaultLocale: { locale: "root", lang: "en" },
+      locales: { root: {} },
+    });
 
     const { getPathnamePageKey } = await importUtils();
 
     expect(getPathnamePageKey("/default/")).toBe("default");
     expect(getPathnamePageKey("/zen-mode/default/")).toBe("default");
     expect(getPathnamePageKey("/guides/default/")).toBe("guides/default");
-    expect(getPathnamePageKey("/presentation-mode/guides/default/")).toBe("guides/default");
+    expect(getPathnamePageKey("/presentation-mode/guides/default/")).toBe(
+      "guides/default"
+    );
   });
 });
 
@@ -591,14 +673,21 @@ describe("stripModePathname", () => {
 
     const { stripModePathname } = await importUtils();
 
-    expect(stripModePathname("/docs/presentation-mode/guides/intro/")).toBe("/docs/guides/intro/");
-    expect(stripModePathname("/docs/de/zen-mode/guides/intro/")).toBe("/docs/de/guides/intro/");
+    expect(stripModePathname("/docs/presentation-mode/guides/intro/")).toBe(
+      "/docs/guides/intro/"
+    );
+    expect(stripModePathname("/docs/de/zen-mode/guides/intro/")).toBe(
+      "/docs/de/guides/intro/"
+    );
   });
 
   test("returns nothing for pathnames not in an additional mode", async () => {
     mockAstroConfigBase("");
     mockConfig();
-    mockStarlightConfig({ defaultLocale: { locale: "root", lang: "en" }, locales: { root: {} } });
+    mockStarlightConfig({
+      defaultLocale: { locale: "root", lang: "en" },
+      locales: { root: {} },
+    });
 
     const { stripModePathname } = await importUtils();
 

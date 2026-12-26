@@ -108,7 +108,13 @@ describe("getSlides", () => {
 
     expect(stacks.map((stack) => stack.length)).toEqual([1, 1, 3]);
     expect(section?.html).toMatch(/^<h3 id="section">Section<\/h3>/);
-    expect(rest.map(({ anchor, breadcrumbs, html }) => [anchor, breadcrumbs, html.slice(0, 15)])).toEqual([
+    expect(
+      rest.map(({ anchor, breadcrumbs, html }) => [
+        anchor,
+        breadcrumbs,
+        html.slice(0, 15),
+      ])
+    ).toEqual([
       ["b", ["Title", "Parent", "Section"], '<h4 id="b">B</h'],
       ["d", ["Title", "Parent", "Section"], '<h4 id="d">D</h'],
     ]);
@@ -119,7 +125,8 @@ describe("getSlides", () => {
       .map((id) => `<h5 id="${id}">${id.toUpperCase()}</h5>${paragraph(4)}`)
       .join("");
     const [, ...details] =
-      deck(`<h3 id="section">Section</h3><h4 id="a">A</h4>${options}`).stacks[1] ?? [];
+      deck(`<h3 id="section">Section</h3><h4 id="a">A</h4>${options}`)
+        .stacks[1] ?? [];
 
     expect(details.map(({ breadcrumbs }) => breadcrumbs)).toContainEqual([
       "Title",
@@ -129,14 +136,10 @@ describe("getSlides", () => {
   });
 
   test("places the slides of long sections horizontally", () => {
-    const { stacks } = deck(
-      `<h2 id="long">Long</h2>${paragraph(2).repeat(5)}`
-    );
+    const { stacks } = deck(`<h2 id="long">Long</h2>${paragraph(2).repeat(5)}`);
 
     expect(stacks.map((stack) => stack.length)).toEqual([1, 1, 1]);
   });
-
-
 
   test("returns breadcrumbs with the page title and the parent headings", () => {
     expect(
@@ -151,9 +154,7 @@ describe("getSlides", () => {
       '<div class="sl-heading-wrapper level-h2"><h2 id="heading">Heading</h2><a class="sl-anchor-link" href="#heading">Link</a></div><p>Content</p>'
     );
 
-    expect(section?.html).toBe(
-      `<h2 id="heading">Heading</h2><p>Content</p>`
-    );
+    expect(section?.html).toBe(`<h2 id="heading">Heading</h2><p>Content</p>`);
   });
 
   test("renders sections without content as dividers", () => {
@@ -171,18 +172,9 @@ describe("getSlides", () => {
     ).slice(1);
 
     expect(sections.map(({ anchor, html }) => [anchor, html])).toEqual([
-      [
-        "heading",
-        `<h2 id="heading">Heading${counter("1/3")}</h2><p>One</p>`,
-      ],
-      [
-        "heading",
-        `<h2>Heading${counter("2/3")}</h2><p>Two</p>`,
-      ],
-      [
-        "heading",
-        `<h2>Heading${counter("3/3")}</h2><p>Three</p>`,
-      ],
+      ["heading", `<h2 id="heading">Heading${counter("1/3")}</h2><p>One</p>`],
+      ["heading", `<h2>Heading${counter("2/3")}</h2><p>Two</p>`],
+      ["heading", `<h2>Heading${counter("3/3")}</h2><p>Three</p>`],
     ]);
   });
 
@@ -216,7 +208,9 @@ describe("getSlides", () => {
   });
 
   test("ignores invalid start attributes when splitting ordered lists", () => {
-    const sections = slides(`<h2 id="steps">Steps</h2>${list(14, "ol", ' start="abc"')}`).slice(1);
+    const sections = slides(
+      `<h2 id="steps">Steps</h2>${list(14, "ol", ' start="abc"')}`
+    ).slice(1);
 
     expect(sections[1]?.html).toContain('start="8"');
   });
@@ -233,7 +227,9 @@ describe("getSlides", () => {
   });
 
   test("avoids nearly empty slides by slightly shrinking content", () => {
-    const code = Array.from({ length: 11 }, (_, index) => `line ${index}`).join("\n");
+    const code = Array.from({ length: 11 }, (_, index) => `line ${index}`).join(
+      "\n"
+    );
     const sections = slides(
       `<h2 id="section">Section</h2>${paragraph(4)}<p>Consider the following code:</p><pre><code>${code}</code></pre><p>Last sentence.</p>`
     ).slice(1);
@@ -255,7 +251,9 @@ describe("getSlides", () => {
     const [, long, medium, short] = slides(
       `<h2 id="long">Long</h2>${paragraph(2).repeat(3)}<h2 id="medium">Medium</h2>${paragraph(2).repeat(2)}<h2 id="short">Short</h2><p>One sentence.</p>`
     );
-    const [, lone] = slides(`<h2 id="medium">Medium</h2>${paragraph(2).repeat(2)}`);
+    const [, lone] = slides(
+      `<h2 id="medium">Medium</h2>${paragraph(2).repeat(2)}`
+    );
 
     expect(long?.type).toBe("content");
     expect(medium?.type).toBe("content");
@@ -264,7 +262,10 @@ describe("getSlides", () => {
   });
 
   test("splits long tables between rows while repeating the table head", () => {
-    const rows = Array.from({ length: 12 }, (_, index) => `<tr><td>${index}</td></tr>`).join("");
+    const rows = Array.from(
+      { length: 12 },
+      (_, index) => `<tr><td>${index}</td></tr>`
+    ).join("");
     const sections = slides(
       `<h2 id="table">Table</h2><table><thead><tr><th>Head</th></tr></thead><tbody>${rows}</tbody></table>`
     ).slice(1);
@@ -361,7 +362,10 @@ describe("getSlides", () => {
   });
 
   describe("revealing content step by step", () => {
-    function animatedSlides(html: string, animation: Parameters<typeof getSlides>[1]["animation"] = "fade-up") {
+    function animatedSlides(
+      html: string,
+      animation: Parameters<typeof getSlides>[1]["animation"] = "fade-up"
+    ) {
       return deck(html, 3, animation).stacks.flat();
     }
 
@@ -378,25 +382,40 @@ describe("getSlides", () => {
     });
 
     test("uses the animation as reveal.js fragment style", () => {
-      const html = '<h2 id="heading">Heading</h2><ul><li class="item">One</li></ul>';
+      const html =
+        '<h2 id="heading">Heading</h2><ul><li class="item">One</li></ul>';
 
-      expect(animatedSlides(html, "fade-in")[1]?.html).toContain('<li class="item fragment fade-in" data-fragment-index="0">');
-      expect(animatedSlides(html, "zoom-in")[1]?.html).toContain('<li class="item fragment zoom-in" data-fragment-index="0">');
+      expect(animatedSlides(html, "fade-in")[1]?.html).toContain(
+        '<li class="item fragment fade-in" data-fragment-index="0">'
+      );
+      expect(animatedSlides(html, "zoom-in")[1]?.html).toContain(
+        '<li class="item fragment zoom-in" data-fragment-index="0">'
+      );
     });
 
     test("displays the first list item right away when the slide would start empty", () => {
-      const [, intro, section] = animatedSlides(`${list(8)}<h2 id="heading">Heading</h2>${list(2)}`);
+      const [, intro, section] = animatedSlides(
+        `${list(8)}<h2 id="heading">Heading</h2>${list(2)}`
+      );
 
-      expect(intro?.html).toMatch(/^<ul><li>Item 1<\/li><li class="fragment fade-up" data-fragment-index="0">Item 2<\/li>/);
-      expect(section?.html).toContain('<li class="fragment fade-up" data-fragment-index="0">Item 1</li>');
+      expect(intro?.html).toMatch(
+        /^<ul><li>Item 1<\/li><li class="fragment fade-up" data-fragment-index="0">Item 2<\/li>/
+      );
+      expect(section?.html).toContain(
+        '<li class="fragment fade-up" data-fragment-index="0">Item 1</li>'
+      );
     });
 
     test("does not reveal lists step by step without an animation", () => {
-      expect(slides('<h2 id="heading">Heading</h2><ul><li>One</li></ul>')[1]?.html).not.toContain("fragment");
+      expect(
+        slides('<h2 id="heading">Heading</h2><ul><li>One</li></ul>')[1]?.html
+      ).not.toContain("fragment");
     });
 
     test("does not reveal title slides step by step", () => {
-      const [title] = animatedSlides("<ul><li>One</li></ul><!-- presentation: pause --><p>Two</p>");
+      const [title] = animatedSlides(
+        "<ul><li>One</li></ul><!-- presentation: pause --><p>Two</p>"
+      );
 
       expect(title?.html).toBe(
         '<h1>Title</h1><p class="starlight-view-modes-presentation-description">A description</p><ul><li>One</li></ul><p>Two</p>'
@@ -452,7 +471,9 @@ describe("getSlides", () => {
       });
 
       test("ignores pauses at the end of a slide", () => {
-        const [, section] = deck('<h2 id="a">A</h2><p>One</p><!-- presentation: pause -->').stacks.flat();
+        const [, section] = deck(
+          '<h2 id="a">A</h2><p>One</p><!-- presentation: pause -->'
+        ).stacks.flat();
 
         expect(section?.html).toBe('<h2 id="a">A</h2><p>One</p>');
       });

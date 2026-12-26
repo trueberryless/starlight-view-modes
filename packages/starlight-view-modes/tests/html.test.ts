@@ -18,7 +18,10 @@ describe("prefixInternalLinks", () => {
     const { prefixInternalLinks } = await importHtml();
 
     expect(
-      prefixInternalLinks('<p><a href="/guides/intro/">Intro</a></p>', "zen-mode")
+      prefixInternalLinks(
+        '<p><a href="/guides/intro/">Intro</a></p>',
+        "zen-mode"
+      )
     ).toBe('<p><a href="/zen-mode/guides/intro/">Intro</a></p>');
   });
 

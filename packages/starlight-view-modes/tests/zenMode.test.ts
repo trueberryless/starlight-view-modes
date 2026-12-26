@@ -56,9 +56,10 @@ describe("resolveZenModeFrontmatter", () => {
   test("disables Pagefind indexing", async () => {
     const { resolveZenModeFrontmatter } = await importZenMode();
 
-    expect(
-      resolveZenModeFrontmatter({ title: "Intro" }, undefined)
-    ).toEqual({ title: "Intro", pagefind: false });
+    expect(resolveZenModeFrontmatter({ title: "Intro" }, undefined)).toEqual({
+      title: "Intro",
+      pagefind: false,
+    });
   });
 
   test("prefixes internal hero action links", async () => {
@@ -99,7 +100,12 @@ describe("getZenModeDisplayOptions", () => {
       showFooter: true,
     };
 
-    expect(getZenModeDisplayOptions(displayOptions, false)).toEqual(displayOptions);
-    expect(getZenModeDisplayOptions(displayOptions, true)).toEqual({ ...displayOptions, showHeader: true });
+    expect(getZenModeDisplayOptions(displayOptions, false)).toEqual(
+      displayOptions
+    );
+    expect(getZenModeDisplayOptions(displayOptions, true)).toEqual({
+      ...displayOptions,
+      showHeader: true,
+    });
   });
 });

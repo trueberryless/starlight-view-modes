@@ -27,9 +27,11 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("/de/home", "de")).toBe("/de/home");
     expect(getLocalizedSlug("de/home/", "de")).toBe("de/home/");
     expect(getLocalizedSlug("/de/home/", "de")).toBe("/de/home/");
-    expect(getLocalizedSlug("/de/some/long/path/", "de")).toBe("/de/some/long/path/");
+    expect(getLocalizedSlug("/de/some/long/path/", "de")).toBe(
+      "/de/some/long/path/"
+    );
   });
-  
+
   test("returns same slug when locale matches; with base option", async () => {
     mockAstroConfigBase("/docs");
     mockStarlightConfig({
@@ -46,7 +48,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("/de/home", "de")).toBe("/de/home");
     expect(getLocalizedSlug("de/home/", "de")).toBe("de/home/");
     expect(getLocalizedSlug("/de/home/", "de")).toBe("/de/home/");
-    expect(getLocalizedSlug("/de/some/long/path/", "de")).toBe("/de/some/long/path/");
+    expect(getLocalizedSlug("/de/some/long/path/", "de")).toBe(
+      "/de/some/long/path/"
+    );
     expect(getLocalizedSlug("docs/de/home", "de")).toBe("docs/de/home");
     expect(getLocalizedSlug("docs/fr/home", "fr")).toBe("docs/fr/home");
     expect(getLocalizedSlug("docs/fr/home", "ru")).toBe("docs/fr/home");
@@ -55,7 +59,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("/docs/de/home", "de")).toBe("/docs/de/home");
     expect(getLocalizedSlug("docs/de/home/", "de")).toBe("docs/de/home/");
     expect(getLocalizedSlug("/docs/de/home/", "de")).toBe("/docs/de/home/");
-    expect(getLocalizedSlug("/docs/de/some/long/path/", "de")).toBe("/docs/de/some/long/path/");
+    expect(getLocalizedSlug("/docs/de/some/long/path/", "de")).toBe(
+      "/docs/de/some/long/path/"
+    );
   });
 
   test("removes old locale and replaces with new one", async () => {
@@ -74,7 +80,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("de/home/", "fr")).toBe("fr/home/");
     expect(getLocalizedSlug("/de/home", "fr")).toBe("/fr/home");
     expect(getLocalizedSlug("/de/home/", "fr")).toBe("/fr/home/");
-    expect(getLocalizedSlug("/de/some/long/path/", "fr")).toBe("/fr/some/long/path/");
+    expect(getLocalizedSlug("/de/some/long/path/", "fr")).toBe(
+      "/fr/some/long/path/"
+    );
   });
 
   test("removes old locale and replaces with new one; with base option", async () => {
@@ -93,7 +101,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("de/home/", "fr")).toBe("fr/home/");
     expect(getLocalizedSlug("/de/home", "fr")).toBe("/fr/home");
     expect(getLocalizedSlug("/de/home/", "fr")).toBe("/fr/home/");
-    expect(getLocalizedSlug("/de/some/long/path/", "fr")).toBe("/fr/some/long/path/");
+    expect(getLocalizedSlug("/de/some/long/path/", "fr")).toBe(
+      "/fr/some/long/path/"
+    );
     expect(getLocalizedSlug("docs/de/home", "fr")).toBe("docs/fr/home");
     expect(getLocalizedSlug("docs/fr/home", "en")).toBe("docs/en/home");
     expect(getLocalizedSlug("docs/fr/home", "ru")).toBe("docs/fr/home");
@@ -102,7 +112,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("docs/de/home/", "fr")).toBe("docs/fr/home/");
     expect(getLocalizedSlug("/docs/de/home", "fr")).toBe("/docs/fr/home");
     expect(getLocalizedSlug("/docs/de/home/", "fr")).toBe("/docs/fr/home/");
-    expect(getLocalizedSlug("/docs/de/some/long/path/", "fr")).toBe("/docs/fr/some/long/path/");
+    expect(getLocalizedSlug("/docs/de/some/long/path/", "fr")).toBe(
+      "/docs/fr/some/long/path/"
+    );
   });
 
   test("adds locale when slug has none", async () => {
@@ -119,7 +131,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("/home", "de")).toBe("/de/home");
     expect(getLocalizedSlug("home/", "de")).toBe("de/home/");
     expect(getLocalizedSlug("/home/", "de")).toBe("/de/home/");
-    expect(getLocalizedSlug("/some/long/path/", "de")).toBe("/de/some/long/path/");
+    expect(getLocalizedSlug("/some/long/path/", "de")).toBe(
+      "/de/some/long/path/"
+    );
   });
 
   test("adds locale when slug has none; with base option", async () => {
@@ -136,14 +150,18 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("/home", "de")).toBe("/de/home");
     expect(getLocalizedSlug("home/", "de")).toBe("de/home/");
     expect(getLocalizedSlug("/home/", "de")).toBe("/de/home/");
-    expect(getLocalizedSlug("/some/long/path/", "de")).toBe("/de/some/long/path/");
+    expect(getLocalizedSlug("/some/long/path/", "de")).toBe(
+      "/de/some/long/path/"
+    );
     expect(getLocalizedSlug("docs/home", "de")).toBe("docs/de/home");
     expect(getLocalizedSlug("docs/home", "fr")).toBe("docs/fr/home");
     expect(getLocalizedSlug("docs/home", "ru")).toBe("docs/home");
     expect(getLocalizedSlug("/docs/home", "de")).toBe("/docs/de/home");
     expect(getLocalizedSlug("docs/home/", "de")).toBe("docs/de/home/");
     expect(getLocalizedSlug("/docs/home/", "de")).toBe("/docs/de/home/");
-    expect(getLocalizedSlug("/docs/some/long/path/", "de")).toBe("/docs/de/some/long/path/");
+    expect(getLocalizedSlug("/docs/some/long/path/", "de")).toBe(
+      "/docs/de/some/long/path/"
+    );
   });
 
   test("removes locale when set to undefined", async () => {
@@ -152,7 +170,7 @@ describe("getLocalizedSlug", () => {
       defaultLocale: { locale: "en", lang: "en" },
       locales: { en: {}, de: {}, fr: {} },
     });
-    
+
     const { getLocalizedSlug } = await importI18n();
     expect(getLocalizedSlug("de/home", undefined)).toBe("home");
     expect(getLocalizedSlug("fr/home", undefined)).toBe("home");
@@ -160,7 +178,9 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("de/home/", undefined)).toBe("home/");
     expect(getLocalizedSlug("/de/home", undefined)).toBe("/home");
     expect(getLocalizedSlug("/de/home/", undefined)).toBe("/home/");
-    expect(getLocalizedSlug("/de/some/long/path/", undefined)).toBe("/some/long/path/");
+    expect(getLocalizedSlug("/de/some/long/path/", undefined)).toBe(
+      "/some/long/path/"
+    );
   });
 
   test("removes locale when set to undefined; with base option", async () => {
@@ -169,7 +189,7 @@ describe("getLocalizedSlug", () => {
       defaultLocale: { locale: "en", lang: "en" },
       locales: { en: {}, de: {}, fr: {} },
     });
-    
+
     const { getLocalizedSlug } = await importI18n();
     expect(getLocalizedSlug("de/home", undefined)).toBe("home");
     expect(getLocalizedSlug("fr/home", undefined)).toBe("home");
@@ -177,14 +197,18 @@ describe("getLocalizedSlug", () => {
     expect(getLocalizedSlug("de/home/", undefined)).toBe("home/");
     expect(getLocalizedSlug("/de/home", undefined)).toBe("/home");
     expect(getLocalizedSlug("/de/home/", undefined)).toBe("/home/");
-    expect(getLocalizedSlug("/de/some/long/path/", undefined)).toBe("/some/long/path/");
+    expect(getLocalizedSlug("/de/some/long/path/", undefined)).toBe(
+      "/some/long/path/"
+    );
     expect(getLocalizedSlug("docs/de/home", undefined)).toBe("docs/home");
     expect(getLocalizedSlug("docs/fr/home", undefined)).toBe("docs/home");
     expect(getLocalizedSlug("docs/ru/home", undefined)).toBe("docs/ru/home");
     expect(getLocalizedSlug("docs/de/home/", undefined)).toBe("docs/home/");
     expect(getLocalizedSlug("/docs/de/home", undefined)).toBe("/docs/home");
     expect(getLocalizedSlug("/docs/de/home/", undefined)).toBe("/docs/home/");
-    expect(getLocalizedSlug("/docs/de/some/long/path/", undefined)).toBe("/docs/some/long/path/");
+    expect(getLocalizedSlug("/docs/de/some/long/path/", undefined)).toBe(
+      "/docs/some/long/path/"
+    );
   });
 });
 
@@ -242,7 +266,7 @@ describe("getLocaleFromSlug", () => {
     expect(getLocaleFromSlug("home/en/")).toBeUndefined();
     expect(getLocaleFromSlug("home/fr/")).toBeUndefined();
   });
-  
+
   test("returns undefined if locale is not present; with base option", async () => {
     mockAstroConfigBase("/docs");
     mockStarlightConfig({
@@ -282,7 +306,7 @@ describe("getLocales", () => {
     mockAstroConfigBase();
     mockStarlightConfig({
       defaultLocale: { locale: "root", lang: "en" },
-      locales: {root: {}},
+      locales: { root: {} },
     });
 
     const { getLocales } = await importI18n();
