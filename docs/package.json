@@ -34,7 +34,7 @@
     "starlight-package-managers": "^0.13.0",
     "starlight-view-modes": "workspace:*"
   },
-  "packageManager": "pnpm@11.28.0",
+  "packageManager": "pnpm@12.6.0",
   "engines": {
     "node": ">=22.12.0"
   }
