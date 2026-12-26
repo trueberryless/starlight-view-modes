@@ -12,7 +12,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 800 },
   },
   webServer: {
-    command: `pnpm --dir ${fixture} exec astro build && pnpm --dir ${fixture} exec astro preview --port ${port} --ignore-lock`,
+    command: `cd ${fixture} && astro build && astro preview --port ${port} --ignore-lock`,
     port,
     // Never reuse a server already running on the port, e.g. another local project.
     reuseExistingServer: false,
