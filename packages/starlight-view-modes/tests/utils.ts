@@ -3,7 +3,20 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { vi } from "vitest";
 
-export async function buildFixture(name: string) {
+const builds = new Map<string, ReturnType<typeof runFixtureBuild>>();
+
+export function buildFixture(name: string) {
+  let fixtureBuild = builds.get(name);
+
+  if (!fixtureBuild) {
+    fixtureBuild = runFixtureBuild(name);
+    builds.set(name, fixtureBuild);
+  }
+
+  return fixtureBuild;
+}
+
+async function runFixtureBuild(name: string) {
   const fixturePath = fileURLToPath(
     new URL(`fixtures/${name}/`, import.meta.url)
   );
