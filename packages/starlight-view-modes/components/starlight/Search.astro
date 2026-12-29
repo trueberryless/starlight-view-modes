@@ -16,6 +16,7 @@ const { mode, shortcuts } = await getSearchData(Astro.url.pathname);
     prefixLinksWithMode,
     switchModeWithShortcut,
   } from "../../libs/navigation";
+  import { SearchSelector } from "../../libs/searchSelectors";
 
   class StarlightViewModesSearch extends HTMLElement {
     constructor() {
@@ -37,7 +38,7 @@ const { mode, shortcuts } = await getSearchData(Astro.url.pathname);
       });
 
       prefixLinksWithMode(
-        document.querySelector("#starlight__search"),
+        document.querySelector(SearchSelector),
         this.dataset["mode"]
       );
     }

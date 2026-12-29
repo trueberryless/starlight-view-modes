@@ -16,6 +16,7 @@ import {
   syncSpeakerView,
 } from "./deckSpeaker";
 import { updateModeLinksWithHash } from "./navigation";
+import { SearchButtonSelector } from "./searchSelectors";
 
 const LandscapeSlideSize = { width: 1280, height: 720 };
 // Portrait slides keep the text readable on portrait phones and tablets, where landscape slides would be tiny.
@@ -319,9 +320,7 @@ function openContents(deck: RevealApi, contents: HTMLDialogElement): void {
 function openSearch(event: MouseEvent): void {
   // The search dialog closes on clicks outside of it, which would include this click once reaching the window.
   event.stopPropagation();
-  document
-    .querySelector<HTMLButtonElement>("site-search button[data-open-modal]")
-    ?.click();
+  document.querySelector<HTMLButtonElement>(SearchButtonSelector)?.click();
 }
 
 async function toggleFullscreen(): Promise<void> {
