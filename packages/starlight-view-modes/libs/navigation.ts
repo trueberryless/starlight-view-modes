@@ -1,4 +1,5 @@
 import { stripTrailingSlash } from "./path";
+import { SearchSelector } from "./searchSelectors";
 import { type Shortcut, isShortcutPressed } from "./shortcuts";
 import {
   getCurrentModeFromPath,
@@ -16,7 +17,7 @@ const SwitcherLinkSelector = ".starlight-view-modes-switcher-a";
 export function cancelHiddenSearchShortcut(event: KeyboardEvent): void {
   if (!(event.ctrlKey || event.metaKey) || event.key !== "k") return;
 
-  const container = document.querySelector("site-search")?.parentElement;
+  const container = document.querySelector(SearchSelector)?.parentElement;
   if (container?.checkVisibility() === false) event.stopPropagation();
 }
 
