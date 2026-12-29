@@ -1,5 +1,11 @@
 # starlight-view-modes
 
+## 0.16.2
+
+### Patch Changes
+
+- [#238](https://github.com/trueberryless/starlight-view-modes/pull/238) [`357a3b0`](https://github.com/trueberryless/starlight-view-modes/commit/357a3b0b3d6b0ef570775c0a192d491ac85fbc5b) Thanks [@trueberryless](https://github.com/trueberryless)! - Prepares the search in Zen Mode and Presentation Mode for the new search UI of upcoming Starlight versions.
+
 ## 0.16.1
 
 ### Patch Changes
