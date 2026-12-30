@@ -74,6 +74,20 @@ test("does not render the search when Pagefind is disabled", async () => {
   expect(html).toContain("<starlight-view-modes-search");
 });
 
+test("prevents indexing view mode pages of sites without canonical links", async () => {
+  const { status } = await buildFixture("basic");
+  const noIndex = '<meta name="robots" content="noindex"';
+
+  expect(status).toBe("success");
+  expect(readFixtureOutput("basic", "demo/index.html")).not.toContain(noIndex);
+  expect(readFixtureOutput("basic", "zen-mode/demo/index.html")).toContain(
+    noIndex
+  );
+  expect(
+    readFixtureOutput("basic", "presentation-mode/demo/index.html")
+  ).toContain(noIndex);
+});
+
 test("renders presentation mode pages as slides", async () => {
   const { status } = await buildFixture("basic");
   const html = readFixtureOutput("basic", "presentation-mode/demo/index.html");
