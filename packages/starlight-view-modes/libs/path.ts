@@ -70,3 +70,12 @@ export function isSamePathEnd(
 export function isAbsoluteUrl(url: string): boolean {
   return !windowsPathPattern.test(url) && absoluteUrlPattern.test(url);
 }
+
+// Returns nothing for malformed hashes, e.g. `#%`.
+export function decodeHash(hash: string): string | undefined {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return undefined;
+  }
+}

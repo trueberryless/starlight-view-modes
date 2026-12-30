@@ -16,6 +16,7 @@ import {
   syncSpeakerView,
 } from "./deckSpeaker";
 import { updateModeLinksWithHash } from "./navigation";
+import { decodeHash } from "./path";
 import { SearchButtonSelector } from "./searchSelectors";
 
 const LandscapeSlideSize = { width: 1280, height: 720 };
@@ -197,7 +198,7 @@ function fitSlides(slides: HTMLElement[]): void {
 }
 
 function showHashSlide(deck: RevealApi): void {
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const id = decodeHash(window.location.hash);
   if (!id) return;
 
   const slide =
