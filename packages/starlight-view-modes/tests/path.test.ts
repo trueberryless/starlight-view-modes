@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import {
+  decodeHash,
   stripLeadingSlash,
   stripTrailingSlash,
   ensureLeadingSlash,
@@ -273,5 +274,16 @@ describe("isSamePathEnd", () => {
     expect(isSamePathEnd("", "")).toBe(true);
     expect(isSamePathEnd("/test", "")).toBe(true);
     expect(isSamePathEnd("", "/test")).toBe(false);
+  });
+});
+
+describe("decodeHash", () => {
+  test("returns the decoded hash", () => {
+    expect(decodeHash("#%C3%BCbersicht")).toBe("übersicht");
+    expect(decodeHash("")).toBe("");
+  });
+
+  test("returns nothing for a malformed hash", () => {
+    expect(decodeHash("#%")).toBeUndefined();
   });
 });
