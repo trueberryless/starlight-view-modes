@@ -1,5 +1,17 @@
 # starlight-view-modes
 
+## 0.16.3
+
+### Patch Changes
+
+- [#240](https://github.com/trueberryless/starlight-view-modes/pull/240) [`450d4f6`](https://github.com/trueberryless/starlight-view-modes/commit/450d4f6f271bda13d34355c26bc50d023ea56c98) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes keyboard shortcuts being triggered when additional modifier keys are pressed and `Alt` shortcuts not working on macOS.
+
+- [#240](https://github.com/trueberryless/starlight-view-modes/pull/240) [`450d4f6`](https://github.com/trueberryless/starlight-view-modes/commit/450d4f6f271bda13d34355c26bc50d023ea56c98) Thanks [@trueberryless](https://github.com/trueberryless)! - Removes test files from the published package.
+
+- [#240](https://github.com/trueberryless/starlight-view-modes/pull/240) [`450d4f6`](https://github.com/trueberryless/starlight-view-modes/commit/450d4f6f271bda13d34355c26bc50d023ea56c98) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes presentations not starting when the address contains a malformed hash, e.g. `#%`.
+
+- [#240](https://github.com/trueberryless/starlight-view-modes/pull/240) [`450d4f6`](https://github.com/trueberryless/starlight-view-modes/commit/450d4f6f271bda13d34355c26bc50d023ea56c98) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes search engines indexing Zen Mode and Presentation Mode pages as duplicates by pointing their canonical link to the original page, or adding `noindex` when the Astro `site` option is not set.
+
 ## 0.16.2
 
 ### Patch Changes
